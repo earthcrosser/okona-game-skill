@@ -18,7 +18,7 @@ Then ask: *"Make a four-player game we can play on the TV with our phones, and s
 
 ## What the skill makes the agent do
 
-Start from `npm create okona-game`, design for a TV across the room and a phone pad in the hand, test locally (the SDK falls back to the keyboard), run `npx okona-cli check`, push to your private sandbox with `npx okona-cli push … --sandbox`, and submit it for review only when you say so (Okona approves it into the catalog or sends it back with what to change). Logging in (`npx okona-cli login`) needs a person to approve a code in the Okona portal; the skill knows to stop and ask.
+Start from `npm create okona-game`, design for a TV across the room and a phone pad in the hand, test locally (the SDK falls back to the keyboard), run `npx okona-cli check`, push to your private sandbox with `npx okona-cli push … --sandbox`, send it as a beta to the testers you invite (`npx okona-cli push … --beta --note "…"`: they play it in the Okona app, on a real TV, before review), and submit it for review only when you say so (Okona approves it into the catalog or sends it back with what to change). Logging in (`npx okona-cli login`) needs a person to approve a code in the Okona portal; the skill knows to stop and ask.
 
 ## Links
 

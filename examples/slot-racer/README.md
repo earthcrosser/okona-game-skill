@@ -24,8 +24,11 @@ The `okona` CLI is the npm package `okona-cli` (Node 18.17+); `npx` runs it with
 npx okona-cli login                 # once: approve a code in the portal
 npx okona-cli create                # reads okona.json, writes the new game id back into it
 npx okona-cli push . --sandbox      # catalog + icon + build in one go; try it with real phones first
-npx okona-cli push . --publish      # submit for review: Okona approves it into the catalog or sends it back
+npx okona-cli push . --publish --note "This is the first release of My Game."
+                                    # submit for review: Okona approves it into the catalog or sends it back
 ```
+
+`--note` is the note to the reviewer. Every submission needs one, a first release as much as an update: say what it is and anything Okona should know to review it.
 
 Screenshots: put up to six images in a `shots/` folder and add `"screenshots": "shots"` to `okona.json`: the next push uploads them in name order (1.png, 2.png, …). `npx okona-cli update --title "…"` changes a field without a build upload; `npx okona-cli game <id>` shows what the portal has.
 
