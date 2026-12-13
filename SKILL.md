@@ -58,7 +58,7 @@ Rules that follow from the runtime, the **Okona game standards** (every catalog 
 - **Freeze on the Okona menu.** While `Okona.menuOpen` a real-time game stops its timers, physics and spawns; no pause screen of its own.
 - **Saves: `Okona.save`, never browser storage.** Okona keeps one save per player account per game (≤ 256 KB, ≤ 200 keys); high scores are keys in it (there are no shared leaderboards). Read it after `ready`, never write defaults before then, and make the game play from a fresh start and when `Okona.save.status` is `'unavailable'` (standard 11).
 - **`navigator.getGamepads()` is empty inside Okona** on purpose. Read `Okona.pads()` only.
-- **Bundle libraries** into the folder rather than loading them from a CDN; a network that blocks one can break the game.
+- **Everything loads from the build (standard 12).** Code, libraries, art, sound and fonts come from the game's own folder; the only other address is Okona's (`https://okonaonline.com/sdk/okona.js`, and anything Okona publishes on `okonaonline.com`). Some TVs let an app reach only the addresses it was approved with, inside games too, so anything from another host (a CDN, a font service, an API, analytics) fails there silently.
 - Complete SDK reference: `reference/sdk.md`. This skill is published at https://github.com/earthcrosser/okona-game-skill. Live docs, always current, over MCP: `https://okonaonline.com/mcp` (tools `list_doc_sections`, `read_doc_section`, `search_docs`).
 
 ## What a good result looks like

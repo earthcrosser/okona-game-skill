@@ -14,7 +14,7 @@ Open `index.html` in a browser (or `npx serve .`). The keyboard is P1: arrows or
 
 ## Keep it fast on a TV
 
-Okona plays on TV boxes with 2 GB shared by the CPU and the GPU. The setup in `index.html` is the one in [Phaser on Okona](https://okonaonline.com/developers/docs.html#phaser): a 960x540 canvas scaled to fit, and Phaser's effects pipelines off (`disablePreFX` / `disablePostFX`, or Phaser reserves GPU memory you never use). Keep both. Paint textures once (`textures.addImage`), reuse sprites, and change text only when its words change. Then play your sandbox on a real TV box for ten minutes before you submit.
+Okona plays on TV boxes with 2 GB shared by the CPU and the GPU. The setup in `index.html` is the one in [Phaser on Okona](https://okonaonline.com/developers/docs.html#phaser): a 960x540 canvas scaled to fit, and Phaser's effects pipelines off (`disablePreFX` / `disablePostFX`, or Phaser reserves GPU memory you never use), and `autoMobilePipeline: false`, so a TV draws many textures in one call as a desktop does. Keep all of them. Paint textures once (`textures.addImage`), reuse sprites, and change text only when its words change. Then play your sandbox on a real TV box for ten minutes before you submit.
 
 ## Submit to Okona
 

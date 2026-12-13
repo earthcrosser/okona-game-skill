@@ -8,7 +8,7 @@ Okona is a curated catalog: `publish` (on the CLI and the API) SUBMITS a game fo
 npx okona-cli login                       # device code: prints a URL + 8-char code; a HUMAN approves it in the portal
 npx okona-cli login --key ok_live_…       # or paste a publish key from Account → API Keys
 npx okona-cli whoami · npx okona-cli games
-npx okona-cli create --title "Bumper Party" --description "Six cars, one arena." --runtime html5 [--genre party] [--controller basic|full|xl]
+npx okona-cli create --title "Bumper Party" --description "Six cars, one arena." --runtime html5 [--genre multiplayer-party] [--controller basic|full|xl]
 npx okona-cli controller <id> <basic|full|xl>       # the phone pad's layout — the game picks, the phone shows exactly that; no republish
 npx okona-cli check <dir>                 # build shape, size caps, SDK tag, dialogs
 npx okona-cli push <dir> --game <id> [--icon icon.png] [--screenshots <dir|a.png,b.png>] [--sandbox] [--publish --note "…"]
@@ -30,6 +30,7 @@ With an `okona.json` in the game folder (the starter writes one) the record live
 
 `npx okona-cli create` reads it and writes the new `game` id back; `npx okona-cli push .` then needs no `--game` and syncs the changed fields, the icon and the screenshots before the build — one command ships the whole game. `npx okona-cli update` with no id syncs the file without a build upload. Paths are relative to the file; `screenshots` is a folder (its images in name order: `1.png`, `2.png`, …) or a list; flags always win over the file. The manifest, icon and screenshots are left out of the build upload.
 
+- **`genre` is one of these keys**, exactly: `action`, `adventure`, `puzzle`, `racing`, `rpg`, `simulation`, `sports`, `strategy`, `platformer`, `horror`, `multiplayer-party` (the app calls it Party), `educational`, `trivia`, `other`. Any other value is stored, but the Okona app has no name for it, so the game shows no genre and lands in the app's "More games" row.
 - Add `--json` to any command for machine-readable output (parse this rather than the human text).
 - `OKONA_API_KEY` in the environment overrides the saved key (`~/.okona/config.json`) — the unattended/CI path.
 - `push` detects the build kind: **HTML5** = `index.html` at the folder root; **Unity WebGL** = the folder Unity produced (a `Build/` with `*.loader.js`, Brotli `.br` files, optional `StreamingAssets/` beside `Build/`). Files upload straight to storage over signed URLs, in parallel.

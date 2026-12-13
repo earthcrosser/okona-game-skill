@@ -163,7 +163,11 @@
       fps: { target: 60 },
       input: { keyboard: false, mouse: false, touch: false, gamepad: false },   // Okona.pads() is the input
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-      render: { antialiasGL: false, powerPreference: 'high-performance' },
+      render: {
+        autoMobilePipeline: false,         // Phaser takes a TV for a phone and draws one texture per call; this batches many
+        antialiasGL: false,
+        powerPreference: 'high-performance'
+      },
       scene: {
         create: function () {
           scene = this;
